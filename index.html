@@ -14,7 +14,7 @@
         }
         h1, h2 { text-align: center; color: #2c3e50; }
         .container {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
@@ -53,86 +53,57 @@
             color: #333 !important;
         }
 
-        .partido-grilla {
-            display: grid;
-            grid-template-columns: 60px 1fr;
-            align-items: center;
+        .minis-lista {
+            display: flex;
+            flex-direction: column;
             gap: 10px;
-            padding: 10px 8px;
-            border-bottom: 1px solid #eee;
         }
-        .partido-grilla:last-child { border-bottom: none; }
-        .partido-grilla.cadetes { border-left: 4px solid #3498db; }
-        .partido-grilla.juveniles { border-left: 4px solid #9b59b6; }
-        .partido-grilla.juniors { border-left: 4px solid #e67e22; }
-
-        .fecha-tag {
-            font-size: 0.8em;
-            background: #ecf0f1;
-            padding: 2px 5px;
-            border-radius: 4px;
-            text-align: center;
-        }
-
-        /* Los 3 botones */
-        .botones-resultado {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 8px;
+        .minis-fila {
+            display: flex;
+            justify-content: space-between;
             align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #e0e6ed;
+            border-radius: 8px;
+            background: #fafafa;
         }
-        .btn-equipo, .btn-empate {
-            padding: 10px 12px;
+        .minis-club {
+            font-weight: 700;
+            font-size: 1em;
+            color: #2c3e50;
+            min-width: 140px;
+        }
+        .minis-botones {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-minis {
+            padding: 9px 14px;
             border: 2px solid #bdc3c7;
-            background: #fdfdfd;
+            background: #ffffff;
             border-radius: 8px;
             cursor: pointer;
             font-weight: 700;
-            font-size: 0.95em;
-            transition: all 0.2s;
+            font-size: 0.9em;
             color: #2c3e50;
             font-family: inherit;
+            transition: all 0.2s;
         }
-        .btn-equipo:hover, .btn-empate:hover {
+        .btn-minis:hover {
             background: #ecf0f1;
             border-color: #95a5a6;
         }
-        .btn-equipo.local { text-align: right; }
-        .btn-equipo.visitante { text-align: left; }
-        .btn-empate { color: #7f8c8d; min-width: 90px; }
-
-        .btn-equipo.active-gana {
+        .btn-minis.active-presenta {
             background: #2ecc71;
             color: white;
             border-color: #27ae60;
         }
-        .btn-equipo.active-pierde {
+        .btn-minis.active-ausente {
             background: #e74c3c;
             color: white;
             border-color: #c0392b;
-        }
-        .btn-empate.active-empata {
-            background: #f1c40f;
-            color: white;
-            border-color: #f39c12;
-        }
-
-        .btn-equipo.no-tabla {
-            color: #95a5a6;
-            font-weight: 500;
-            font-style: italic;
-        }
-
-        .categoria-title {
-            grid-column: 1 / -1;
-            background: #f8f9fa;
-            padding: 5px 10px;
-            font-weight: bold;
-            color: #7f8c8d;
-            text-transform: uppercase;
-            font-size: 0.85em;
-            border-radius: 4px;
-            margin-top: 10px;
         }
 
         .btn-borrar {
@@ -146,26 +117,27 @@
             margin-top: 20px;
             display: block;
             width: 100%;
+            font-family: inherit;
         }
         .btn-borrar:hover { background-color: #c0392b; }
 
         @media (max-width: 600px) {
-            .partido-grilla {
-                grid-template-columns: 1fr;
+            .minis-fila {
+                flex-direction: column;
+                align-items: stretch;
                 text-align: center;
-                gap: 5px;
-                background: #fafafa;
-                border-radius: 5px;
-                margin-bottom: 5px;
-                border: 1px solid #eee;
             }
-            .botones-resultado {
-                grid-template-columns: 1fr;
-                gap: 4px;
+            .minis-club {
+                min-width: auto;
             }
-            .btn-equipo.local, .btn-equipo.visitante { text-align: center; }
-            table { font-size: 0.8em; }
-            th, td { padding: 5px; }
+            .minis-botones {
+                justify-content: center;
+            }
+            .btn-minis {
+                flex: 1;
+            }
+            table { font-size: 0.85em; }
+            th, td { padding: 7px 5px; }
         }
     </style>
 </head>
@@ -182,9 +154,8 @@
                 <tr>
                     <th>Pos</th>
                     <th>Equipo</th>
-                    <th>Pts Base</th>
-                    <th>Pts Fijos (+9)</th>
-                    <th>Pts Grilla</th>
+                    <th>Pts Iniciales</th>
+                    <th>Minis</th>
                     <th>Total</th>
                 </tr>
             </thead>
@@ -194,109 +165,94 @@
     </div>
 
     <div class="card">
-        <h2>Partidos Pendientes</h2>
+        <h2>Categoría Minis</h2>
         <p style="text-align: center; font-size: 0.9em; color: #666; margin-bottom: 20px;">
-            Tocá el nombre del equipo que ganó, o "Empate".<br>
-            <strong>Ganador:</strong> 3 pts &nbsp;|&nbsp; <strong>Perdedor:</strong> 1 pt &nbsp;|&nbsp; <strong>Empate:</strong> 2 pts c/u.<br>
+            Indicá si cada club presentó Minis.<br>
+            <strong>Presentó:</strong> +3 pts &nbsp;|&nbsp; <strong>No presentó:</strong> -2 pts<br>
             <em>(Tocá de nuevo el mismo botón para desmarcarlo)</em>
         </p>
-        <div id="grilla-partidos"></div>
+        <div id="grilla-minis" class="minis-lista"></div>
     </div>
 </div>
 
 <script>
     const equipos = {
-        'Ballester': { base: 385, ganados: 0 },
-        'UBA': { base: 382, ganados: 0 },
-        'Estudiantes': { base: 381, ganados: 0 },
-        'River': { base: 378, ganados: 0 },
-        'Juventud Unida': { base: 379, ganados: 0 },
-        'Lanús': { base: 365, ganados: 0 }
+        'Ballester': { inicial: 401 },
+        'UBA': { inicial: 398 },
+        'Estudiantes': { inicial: 395 },
+        'Juventud Unida': { inicial: 393 },
+        'River': { inicial: 390 },
+        'Lanús': { inicial: 380 }
     };
 
-    const PUNTOS_FIJOS = 9;
+    const STORAGE_KEY = 'descenso_damas_2026_minis_final';
+    let estadoMinis = {};
 
-    const partidos = [
-       
-        { id: 'f15_cad_riv_fer', fecha: 'F15', cat: 'Cadetes', local: 'River', visitante: 'Ferro' },
-        { id: 'f15_cad_ju_uba', fecha: 'F15', cat: 'Cadetes', local: 'Juventud Unida', visitante: 'UBA' },
-        { id: 'f15_cad_lan_arg', fecha: 'F15', cat: 'Cadetes', local: 'Lanús', visitante: 'Argentinos Juniors' },
-        { id: 'f15_cad_bal_est', fecha: 'F15', cat: 'Cadetes', local: 'Ballester', visitante: 'Estudiantes' },
-
-        { id: 'f15_juv_riv_fer', fecha: 'F15', cat: 'Juveniles', local: 'River', visitante: 'Ferro' },
-        { id: 'f15_juv_ju_uba', fecha: 'F15', cat: 'Juveniles', local: 'Juventud Unida', visitante: 'UBA' },
-        { id: 'f15_juv_lan_arg', fecha: 'F15', cat: 'Juveniles', local: 'Lanús', visitante: 'Argentinos Juniors' },
-        { id: 'f15_juv_bal_est', fecha: 'F15', cat: 'Juveniles', local: 'Ballester', visitante: 'Estudiantes' },
-
-        { id: 'f15_jun_riv_fer', fecha: 'F15', cat: 'Juniors', local: 'River', visitante: 'Ferro' },
-        { id: 'f15_jun_ju_uba', fecha: 'F15', cat: 'Juniors', local: 'Juventud Unida', visitante: 'UBA' },
-        { id: 'f15_jun_lan_arg', fecha: 'F15', cat: 'Juniors', local: 'Lanús', visitante: 'Argentinos Juniors' },
-        { id: 'f15_jun_bal_est', fecha: 'F15', cat: 'Juniors', local: 'Ballester', visitante: 'Estudiantes' }
-    ];
-
-    let estadoPartidos = {};
-    const datosGuardados = localStorage.getItem('descenso_damas_2026');
+    const datosGuardados = localStorage.getItem(STORAGE_KEY);
     if (datosGuardados) {
         try {
             const parsed = JSON.parse(datosGuardados);
             if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-                const idsValidos = new Set(partidos.map(p => p.id));
-                for (const key in parsed) {
-                    if (idsValidos.has(key) && ['G', 'E', 'P'].includes(parsed[key])) {
-                        estadoPartidos[key] = parsed[key];
+                for (const club in parsed) {
+                    if (equipos[club] && ['P', 'A'].includes(parsed[club])) {
+                        estadoMinis[club] = parsed[club];
                     }
                 }
             }
         } catch (e) {
             console.warn('Datos guardados corruptos, se reinicia.', e);
-            estadoPartidos = {};
+            estadoMinis = {};
         }
     }
 
     function guardarDatos() {
-        localStorage.setItem('descenso_damas_2026', JSON.stringify(estadoPartidos));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estadoMinis));
+    }
+
+    function getPuntosMinis(club) {
+        const estado = estadoMinis[club];
+        if (estado === 'P') return 3;
+        if (estado === 'A') return -2;
+        return 0;
+    }
+
+    function formatearDelta(pts) {
+        if (pts > 0) return `+${pts}`;
+        return `${pts}`;
     }
 
     window.borrarTodo = function() {
-        if (confirm('¿Estás seguro de que querés borrar todos los resultados?')) {
-            estadoPartidos = {};
+        if (confirm('¿Estás seguro de que querés borrar todos los resultados de minis?')) {
+            estadoMinis = {};
             guardarDatos();
-            renderizarGrilla();
+            renderizarMinis();
             actualizarTabla();
         }
     };
 
-    function sumarPuntos(equipo, puntos) {
-        if (equipos[equipo]) equipos[equipo].ganados += puntos;
-    }
+    window.setMinis = function(club, estado) {
+        if (!equipos[club]) return;
+        if (estadoMinis[club] === estado) {
+            delete estadoMinis[club];
+        } else {
+            estadoMinis[club] = estado;
+        }
+        guardarDatos();
+        renderizarMinis();
+        actualizarTabla();
+    };
 
     function actualizarTabla() {
-        for (let eq in equipos) equipos[eq].ganados = 0;
-
-        for (let id in estadoPartidos) {
-            const partido = partidos.find(p => p.id === id);
-            if (!partido) continue;
-
-            const res = estadoPartidos[id];
-            if (res === 'G') {
-                sumarPuntos(partido.local, 3);
-                sumarPuntos(partido.visitante, 1);
-            } else if (res === 'E') {
-                sumarPuntos(partido.local, 2);
-                sumarPuntos(partido.visitante, 2);
-            } else if (res === 'P') {
-                sumarPuntos(partido.local, 1);
-                sumarPuntos(partido.visitante, 3);
-            }
-        }
-
-        let resultados = Object.keys(equipos).map(nombre => ({
-            nombre: nombre,
-            base: equipos[nombre].base,
-            fijos: PUNTOS_FIJOS,
-            ganados: equipos[nombre].ganados,
-            total: equipos[nombre].base + PUNTOS_FIJOS + equipos[nombre].ganados
-        }));
+        let resultados = Object.keys(equipos).map(nombre => {
+            const inicial = equipos[nombre].inicial;
+            const minis = getPuntosMinis(nombre);
+            return {
+                nombre: nombre,
+                inicial: inicial,
+                minis: minis,
+                total: inicial + minis
+            };
+        });
 
         resultados.sort((a, b) => b.total - a.total);
 
@@ -309,86 +265,37 @@
             tr.innerHTML = `
                 <td>${index + 1}°</td>
                 <td style="text-align: left;">${eq.nombre}</td>
-                <td>${eq.base}</td>
-                <td>+${eq.fijos}</td>
-                <td>+${eq.ganados}</td>
+                <td>${eq.inicial}</td>
+                <td>${formatearDelta(eq.minis)}</td>
                 <td>${eq.total}</td>
             `;
             tbody.appendChild(tr);
         });
     }
 
-    function renderizarGrilla() {
-        const contenedor = document.getElementById('grilla-partidos');
+    function renderizarMinis() {
+        const contenedor = document.getElementById('grilla-minis');
         contenedor.innerHTML = '';
 
-        let fechaActual = '';
-        let catActual = '';
+        Object.keys(equipos).forEach(club => {
+            const estado = estadoMinis[club];
+            const clsPresenta = estado === 'P' ? 'btn-minis active-presenta' : 'btn-minis';
+            const clsAusente = estado === 'A' ? 'btn-minis active-ausente' : 'btn-minis';
 
-        partidos.forEach(partido => {
-            if (partido.fecha !== fechaActual) {
-                fechaActual = partido.fecha;
-                const divFecha = document.createElement('div');
-                divFecha.className = 'categoria-title';
-                divFecha.style.background = '#2c3e50';
-                divFecha.style.color = 'white';
-                divFecha.style.marginTop = '20px';
-                divFecha.textContent = `--- ${fechaActual} ---`;
-                contenedor.appendChild(divFecha);
-                catActual = '';
-            }
-
-            if (partido.cat !== catActual) {
-                catActual = partido.cat;
-                const divCat = document.createElement('div');
-                divCat.className = 'categoria-title';
-                divCat.textContent = catActual;
-                contenedor.appendChild(divCat);
-            }
-
-            const div = document.createElement('div');
-            div.className = `partido-grilla ${partido.cat.toLowerCase()}`;
-
-            const est = estadoPartidos[partido.id];
-
-            let clsLocal = 'btn-equipo local';
-            let clsEmpate = 'btn-empate';
-            let clsVis = 'btn-equipo visitante';
-
-            if (!equipos[partido.local]) clsLocal += ' no-tabla';
-            if (!equipos[partido.visitante]) clsVis += ' no-tabla';
-
-            if (est === 'G') { clsLocal += ' active-gana'; clsVis += ' active-pierde'; }
-            if (est === 'E') { clsEmpate += ' active-empata'; }
-            if (est === 'P') { clsLocal += ' active-pierde'; clsVis += ' active-gana'; }
-
-            div.innerHTML = `
-                <div class="fecha-tag">${partido.fecha}</div>
-                <div class="botones-resultado">
-                    <button class="${clsLocal}" onclick="setResultado('${partido.id}', 'G')">${partido.local}</button>
-                    <button class="${clsEmpate}" onclick="setResultado('${partido.id}', 'E')">Empate</button>
-                    <button class="${clsVis}" onclick="setResultado('${partido.id}', 'P')">${partido.visitante}</button>
+            const fila = document.createElement('div');
+            fila.className = 'minis-fila';
+            fila.innerHTML = `
+                <div class="minis-club">${club}</div>
+                <div class="minis-botones">
+                    <button class="${clsPresenta}" onclick="setMinis('${club}', 'P')">Presentó Minis (+3)</button>
+                    <button class="${clsAusente}" onclick="setMinis('${club}', 'A')">No presentó Minis (-2)</button>
                 </div>
             `;
-            contenedor.appendChild(div);
+            contenedor.appendChild(fila);
         });
-
-        // Confirmación en consola para verificar que se renderizó bien
-        console.log('Grilla renderizada. Botones generados con nombres de equipos.');
     }
 
-    window.setResultado = function(idPartido, resultado) {
-        if (estadoPartidos[idPartido] === resultado) {
-            delete estadoPartidos[idPartido];
-        } else {
-            estadoPartidos[idPartido] = resultado;
-        }
-        guardarDatos();
-        renderizarGrilla();
-        actualizarTabla();
-    };
-
-    renderizarGrilla();
+    renderizarMinis();
     actualizarTabla();
 </script>
 </body>
